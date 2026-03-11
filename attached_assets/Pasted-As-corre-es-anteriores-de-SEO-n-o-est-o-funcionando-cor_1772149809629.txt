@@ -1,0 +1,141 @@
+As correções anteriores de SEO não estão funcionando corretamente. Quando o site é acessado por um crawler do Google, o HTML retornado ainda mostra apenas "Refinatto Odontologia - Especialistas em Sorrisos em Manaus" sem nenhum outro conteúdo visível. Preciso que você corrija os 3 problemas abaixo URGENTEMENTE:
+
+---
+
+## Problema 1 — Title tag não atualizou
+
+O título ainda aparece como "Refinatto Odontologia - Especialistas em Sorrisos" no HTML servido. Preciso que seja exatamente:
+
+```html
+<title>Clínica Odontológica em Manaus | Refinatto Odontologia - Especialistas em Sorrisos</title>
+```
+
+Verifique TODOS os locais que podem estar sobrescrevendo o title:
+- O `index.html` na pasta public/
+- Qualquer uso de `document.title` no JavaScript
+- Qualquer componente React Helmet, react-helmet-async ou similar
+- Qualquer useEffect ou componentDidMount que altera o title
+- Qualquer configuração de Vite, Webpack ou outro bundler que injeta title
+
+O title no `index.html` deve ser a fonte da verdade. Remova qualquer código JavaScript que sobrescreva o title com valor diferente.
+
+---
+
+## Problema 2 — Remover div oculta e usar conteúdo na div root (CRÍTICO)
+
+A div oculta com conteúdo SEO escondido visualmente que foi criada anteriormente é PERIGOSA. O Google considera hidden text (display:none, visibility:hidden, font-size:0, position:absolute com offset negativo, etc.) como violação das diretrizes de webmaster e pode PENALIZAR o site.
+
+**REMOVA a div oculta com conteúdo SEO escondido.**
+
+No lugar dela, coloque conteúdo real e VISÍVEL diretamente dentro da `<div id="root">` (ou o equivalente no projeto) no arquivo `index.html`. Este conteúdo será lido pelo Google no HTML inicial e será automaticamente substituído (hydrated) pelo React/framework quando o JavaScript carregar. Isso é a técnica oficialmente recomendada pelo Google para SPAs. Não é hidden text, não é cloaking — é conteúdo legítimo.
+
+Substitua o conteúdo atual da div root por isto (adapte com os dados reais da clínica):
+
+```html
+<div id="root">
+  <header style="max-width:960px;margin:0 auto;padding:20px;font-family:system-ui,sans-serif;">
+    <h1 style="font-size:1.8rem;color:#0d6e6e;">Clínica Odontológica em Manaus | Refinatto Odontologia</h1>
+    <p style="color:#555;">Especialistas em Sorrisos — Atendimento Humanizado com Tecnologia de Ponta</p>
+    <nav style="margin-top:10px;">
+      <a href="#servicos" style="margin-right:15px;">Serviços</a>
+      <a href="#sobre" style="margin-right:15px;">Sobre</a>
+      <a href="#equipe" style="margin-right:15px;">Equipe</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main style="max-width:960px;margin:0 auto;padding:20px;font-family:system-ui,sans-serif;">
+    <section id="hero">
+      <h2>Refinatto Odontologia — Sua Clínica Odontológica em Manaus</h2>
+      <p>Na Refinatto Odontologia, cuidamos do seu sorriso com excelência e tecnologia de ponta. Somos uma clínica odontológica completa em Manaus, oferecendo tratamentos modernos e atendimento humanizado para toda a família. Agende sua consulta e descubra o melhor da odontologia em Manaus.</p>
+    </section>
+
+    <section id="servicos">
+      <h2>Nossos Serviços Odontológicos em Manaus</h2>
+      <h3>Implantes Dentários</h3>
+      <p>Recupere seu sorriso com implantes dentários de última geração. Técnicas modernas com mínimo desconforto e máxima durabilidade.</p>
+      <h3>Clareamento Dental</h3>
+      <p>Clareamento dental profissional com resultados visíveis e seguros. Tecnologia avançada para um sorriso mais branco e natural.</p>
+      <h3>Ortodontia</h3>
+      <p>Aparelhos ortodônticos convencionais e alinhadores invisíveis para correção do posicionamento dentário em todas as idades.</p>
+      <h3>Harmonização Facial</h3>
+      <p>Procedimentos de harmonização orofacial realizados por profissionais especializados para realçar a beleza natural do seu rosto.</p>
+      <h3>Lentes de Contato Dental</h3>
+      <p>Laminados cerâmicos ultrafinos para transformar seu sorriso com naturalidade e mínimo desgaste dental.</p>
+      <h3>Tratamento de Canal (Endodontia)</h3>
+      <p>Tratamento endodôntico moderno e indolor com instrumentação mecanizada e tecnologia de ponta.</p>
+      <h3>Prótese Dentária</h3>
+      <p>Próteses fixas e removíveis de alta qualidade para reabilitação oral completa e recuperação da função mastigatória.</p>
+      <h3>Periodontia</h3>
+      <p>Tratamento e prevenção de doenças da gengiva com técnicas minimamente invasivas.</p>
+      <h3>Odontologia Estética</h3>
+      <p>Procedimentos estéticos avançados para transformar seu sorriso: facetas, restaurações em resina e design do sorriso digital.</p>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre a Refinatto Odontologia</h2>
+      <p>A Refinatto Odontologia é referência em odontologia de qualidade em Manaus, Amazonas. Nossa clínica conta com equipamentos modernos, ambiente acolhedor e uma equipe de profissionais especializados em diversas áreas da odontologia. Acreditamos que cada paciente merece um atendimento personalizado, com tratamentos planejados individualmente para alcançar os melhores resultados.</p>
+    </section>
+
+    <section id="equipe">
+      <h2>Nossa Equipe de Especialistas</h2>
+      <p>Contamos com dentistas especializados em implantodontia, ortodontia, endodontia, periodontia, odontologia estética e harmonização orofacial. Nossa equipe busca constante atualização profissional para oferecer o que há de mais moderno em odontologia.</p>
+    </section>
+
+    <section id="contato">
+      <h2>Agende Sua Consulta na Refinatto Odontologia</h2>
+      <p>Entre em contato e agende sua consulta na Refinatto Odontologia em Manaus. Atendimento de segunda a sexta-feira, das 8h às 18h, e aos sábados das 8h às 12h.</p>
+      <p>Telefone: (92) XXXX-XXXX</p>
+      <p>WhatsApp: (92) XXXX-XXXX</p>
+      <p>Endereço: ENDEREÇO COMPLETO DA CLÍNICA, Manaus - AM</p>
+    </section>
+  </main>
+
+  <footer style="max-width:960px;margin:0 auto;padding:20px;font-family:system-ui,sans-serif;color:#777;font-size:0.9rem;">
+    <p>© 2026 Refinatto Odontologia — Clínica Odontológica em Manaus, AM. Todos os direitos reservados.</p>
+  </footer>
+</div>
+```
+
+IMPORTANTE:
+- Substitua XXXX-XXXX pelo telefone e WhatsApp reais da clínica
+- Substitua "ENDEREÇO COMPLETO DA CLÍNICA" pelo endereço real
+- Adapte os textos dos serviços conforme os serviços reais oferecidos pela clínica
+- Os estilos inline são propositais — garantem que o conteúdo apareça legível por frações de segundo antes do React/framework fazer o hydrate e substituir tudo pela versão final estilizada
+- Ajuste as cores (#0d6e6e) conforme a identidade visual da clínica
+- O conteúdo deve usar as mesmas cores e fontes aproximadas do site final para que a transição visual seja suave
+
+---
+
+## Problema 3 — Verificar build e deploy
+
+Após implementar as correções acima:
+
+1. Faça um novo build completo do projeto
+2. Faça o deploy
+3. Teste executando no terminal do Replit:
+
+```bash
+curl -s https://clinicarefinatto.com.br | head -150
+```
+
+O resultado DEVE mostrar:
+- O title correto: "Clínica Odontológica em Manaus | Refinatto Odontologia - Especialistas em Sorrisos"
+- O conteúdo completo dentro da div root (h1, h2, h3, parágrafos com textos dos serviços)
+- As meta tags OG e description
+- Os JSON-LD de Schema que já foram implementados
+
+Se o curl mostrar apenas uma linha com o título antigo ou HTML vazio, algo está errado e o build/deploy precisa ser refeito.
+
+4. Verifique também que estes arquivos estão acessíveis:
+
+```bash
+curl -s https://clinicarefinatto.com.br/robots.txt
+curl -s https://clinicarefinatto.com.br/sitemap.xml
+```
+
+Ambos devem retornar conteúdo válido.
+
+---
+
+RESUMO: São 3 ações — (1) corrigir title tag, (2) remover div oculta e colocar conteúdo visível dentro da div root, (3) rebuildar e testar com curl. Confirme cada item após implementar.

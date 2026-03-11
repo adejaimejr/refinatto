@@ -1,0 +1,383 @@
+# 🦷 Plano de Otimização SEO — Clínica Refinatto Odontologia
+## Site: clinicarefinatto.com.br | Plataforma: Replit
+
+---
+
+## CONTEXTO PARA A IA
+
+Este é um site de uma **clínica odontológica em Manaus/AM** chamada **Refinatto Odontologia**. O site foi recém-criado no Replit e precisa ser otimizado para SEO antes de ser indexado pelo Google. O site atualmente carrega todo o conteúdo via JavaScript, o que impede crawlers de ler o conteúdo. As instruções abaixo devem ser implementadas na ordem de prioridade.
+
+---
+
+## ⚠️ PRIORIDADE 1 — RENDERIZAÇÃO SERVER-SIDE (CRÍTICO)
+
+O maior problema atual é que o site depende 100% de JavaScript para renderizar conteúdo. O Googlebot não consegue ler o conteúdo corretamente.
+
+- [ ] **Implementar SSR (Server-Side Rendering) ou SSG (Static Site Generation)**
+  - Se o projeto usa React → migrar para **Next.js** com SSR/SSG ou implementar pre-rendering
+  - Se usa Vue → considerar **Nuxt.js**
+  - Se é HTML/JS puro → garantir que o conteúdo principal esteja no HTML estático (não dependa de JS para renderizar textos, títulos, descrições)
+- [ ] **Garantir que as meta tags SEO sejam renderizadas no servidor**, sem depender de JavaScript no client-side
+- [ ] **Testar**: Desabilitar JavaScript no navegador (DevTools → Settings → Disable JavaScript) e verificar se o conteúdo principal aparece
+
+---
+
+## ⚠️ PRIORIDADE 2 — META TAGS E HEAD
+
+Implementar todas as meta tags essenciais no `<head>` do HTML, renderizadas server-side:
+
+### Title Tag
+```html
+<title>Clínica Odontológica em Manaus | Refinatto Odontologia - Especialistas em Sorrisos</title>
+```
+- [ ] Título entre 50-60 caracteres
+- [ ] Incluir palavra-chave principal + localização + nome da marca
+
+### Meta Description
+```html
+<meta name="description" content="Refinatto Odontologia em Manaus: implantes dentários, clareamento, ortodontia e harmonização facial. Atendimento humanizado e tecnologia de ponta. Agende sua consulta!">
+```
+- [ ] Descrição entre 150-160 caracteres
+- [ ] Incluir palavras-chave, localização e call-to-action
+
+### Viewport e Charset
+```html
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+
+### Canonical URL
+```html
+<link rel="canonical" href="https://clinicarefinatto.com.br/">
+```
+- [ ] Adicionar canonical em TODAS as páginas para evitar conteúdo duplicado
+- [ ] Importante: o Replit gera uma URL .replit.app duplicada — o canonical resolve isso
+
+### Idioma
+```html
+<html lang="pt-BR">
+```
+
+### Favicon
+```html
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+```
+
+---
+
+## ⚠️ PRIORIDADE 3 — OPEN GRAPH E SOCIAL MEDIA
+
+```html
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+<meta property="og:title" content="Refinatto Odontologia | Clínica Odontológica em Manaus">
+<meta property="og:description" content="Especialistas em sorrisos em Manaus. Implantes, clareamento, ortodontia e mais. Agende sua consulta!">
+<meta property="og:image" content="https://clinicarefinatto.com.br/og-image.jpg">
+<meta property="og:url" content="https://clinicarefinatto.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Refinatto Odontologia">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Refinatto Odontologia | Clínica Odontológica em Manaus">
+<meta name="twitter:description" content="Especialistas em sorrisos em Manaus. Agende sua consulta!">
+<meta name="twitter:image" content="https://clinicarefinatto.com.br/og-image.jpg">
+```
+
+- [ ] Criar imagem OG de 1200x630px com logo e identidade visual da clínica
+- [ ] Testar compartilhamento no WhatsApp após implementar
+
+---
+
+## ⚠️ PRIORIDADE 4 — SCHEMA MARKUP (DADOS ESTRUTURADOS)
+
+Adicionar JSON-LD no `<head>` de cada página para rich snippets no Google:
+
+### Schema LocalBusiness + Dentist (Página Principal)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Refinatto Odontologia",
+  "alternateName": "Refinatto Odontologia Integrada",
+  "description": "Clínica odontológica em Manaus especializada em implantes, clareamento, ortodontia e harmonização facial.",
+  "url": "https://clinicarefinatto.com.br",
+  "telephone": "+5592XXXXXXXXX",
+  "email": "contato@clinicarefinatto.com.br",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ENDEREÇO COMPLETO DA CLÍNICA",
+    "addressLocality": "Manaus",
+    "addressRegion": "AM",
+    "postalCode": "XXXXX-XXX",
+    "addressCountry": "BR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "12:00"
+    }
+  ],
+  "priceRange": "$$",
+  "image": "https://clinicarefinatto.com.br/fachada.jpg",
+  "sameAs": [
+    "https://www.instagram.com/refinattoodontologia",
+    "https://www.facebook.com/refinattoodontologia"
+  ],
+  "hasMap": "LINK_GOOGLE_MAPS",
+  "medicalSpecialty": [
+    "Implantodontia",
+    "Ortodontia",
+    "Odontologia Estética",
+    "Endodontia",
+    "Periodontia"
+  ]
+}
+</script>
+```
+
+- [ ] Preencher telefone, endereço, coordenadas, horários e redes sociais reais
+- [ ] Validar no Google Rich Results Test (https://search.google.com/test/rich-results)
+
+### Schema WebSite (para Sitelinks Search Box)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Refinatto Odontologia",
+  "url": "https://clinicarefinatto.com.br"
+}
+</script>
+```
+
+### Schema BreadcrumbList (em páginas internas)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://clinicarefinatto.com.br/" },
+    { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://clinicarefinatto.com.br/servicos" }
+  ]
+}
+</script>
+```
+
+---
+
+## ⚠️ PRIORIDADE 5 — ARQUIVOS TÉCNICOS DE SEO
+
+### robots.txt
+Criar arquivo `robots.txt` na raiz do projeto, acessível em `clinicarefinatto.com.br/robots.txt`:
+
+```
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://clinicarefinatto.com.br/sitemap.xml
+```
+
+- [ ] Garantir que o robots.txt é servido como rota estática pelo servidor
+- [ ] NÃO bloquear CSS/JS (o Google precisa renderizar a página)
+
+### sitemap.xml
+Criar arquivo `sitemap.xml` na raiz, acessível em `clinicarefinatto.com.br/sitemap.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://clinicarefinatto.com.br/</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/servicos</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/sobre</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/contato</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
+```
+
+- [ ] Atualizar o sitemap sempre que novas páginas forem adicionadas
+- [ ] Incluir TODAS as páginas públicas do site
+
+---
+
+## ⚠️ PRIORIDADE 6 — ESTRUTURA HTML SEMÂNTICA
+
+### Hierarquia de Headings
+- [ ] Usar apenas **1 H1 por página** com a palavra-chave principal
+  - Home: `<h1>Refinatto Odontologia - Clínica Odontológica em Manaus</h1>`
+  - Serviços: `<h1>Nossos Serviços Odontológicos em Manaus</h1>`
+- [ ] Usar H2 para seções principais (Sobre, Serviços, Equipe, Contato)
+- [ ] Usar H3 para sub-itens dentro das seções
+- [ ] Nunca pular níveis (ex: H1 → H3 sem H2)
+
+### Tags Semânticas
+```html
+<header>   → cabeçalho/navegação
+<nav>      → menu de navegação
+<main>     → conteúdo principal
+<section>  → seções do conteúdo
+<article>  → posts de blog (se houver)
+<aside>    → barra lateral
+<footer>   → rodapé
+```
+- [ ] Substituir `<div>` genéricos por tags semânticas onde aplicável
+
+### Imagens
+- [ ] Adicionar `alt` descritivo em TODAS as imagens
+  - Bom: `alt="Sala de atendimento da Refinatto Odontologia em Manaus"`
+  - Ruim: `alt="imagem1"` ou `alt=""`
+- [ ] Usar `loading="lazy"` em imagens abaixo da dobra
+- [ ] Comprimir imagens (WebP preferencialmente, máx 200KB cada)
+- [ ] Definir `width` e `height` nas imagens para evitar layout shift
+
+---
+
+## ⚠️ PRIORIDADE 7 — REDIRECIONAMENTO REPLIT → DOMÍNIO CUSTOM
+
+O Replit gera automaticamente uma URL `.replit.app` que duplica o conteúdo. Isso prejudica o SEO.
+
+- [ ] Implementar **redirect 301** da URL `.replit.app` para `clinicarefinatto.com.br`
+- [ ] Adicionar lógica no servidor:
+
+```javascript
+// Exemplo para Express.js
+app.use((req, res, next) => {
+  if (req.hostname.includes('replit.app') || req.hostname.includes('repl.co')) {
+    return res.redirect(301, `https://clinicarefinatto.com.br${req.originalUrl}`);
+  }
+  next();
+});
+```
+
+- [ ] Verificar que o canonical tag aponta sempre para `https://clinicarefinatto.com.br`
+- [ ] Forçar HTTPS em todas as URLs
+
+---
+
+## ⚠️ PRIORIDADE 8 — PERFORMANCE E CORE WEB VITALS
+
+- [ ] **LCP (Largest Contentful Paint) < 2.5s**
+  - Otimizar imagem hero/banner principal
+  - Usar `<link rel="preload">` para imagens e fontes críticas
+- [ ] **CLS (Cumulative Layout Shift) < 0.1**
+  - Definir dimensões em imagens e iframes
+  - Não inserir conteúdo dinâmico acima do conteúdo existente
+- [ ] **FID/INP < 200ms**
+  - Minimizar JavaScript de terceiros
+  - Usar `defer` ou `async` em scripts não críticos
+- [ ] Minificar CSS e JavaScript
+- [ ] Habilitar compressão Gzip/Brotli no servidor
+- [ ] Implementar cache headers adequados
+- [ ] Usar fontes do sistema ou preconnect para Google Fonts:
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+```
+
+---
+
+## ⚠️ PRIORIDADE 9 — SEO LOCAL (PALAVRAS-CHAVE)
+
+### Palavras-chave principais para integrar no conteúdo:
+- "dentista em Manaus"
+- "clínica odontológica Manaus"
+- "implante dentário Manaus"
+- "clareamento dental Manaus"
+- "ortodontia Manaus"
+- "harmonização facial Manaus"
+- "tratamento de canal Manaus"
+- "lente de contato dental Manaus"
+- "prótese dentária Manaus"
+- "odontologia estética Manaus"
+
+### Boas práticas:
+- [ ] Incluir palavras-chave naturalmente nos textos (não forçar)
+- [ ] Mencionar bairros de Manaus onde a clínica atende
+- [ ] Incluir o endereço completo no rodapé de todas as páginas
+- [ ] Adicionar Google Maps embed na página de contato
+- [ ] Incluir número de telefone clicável: `<a href="tel:+5592XXXXXXXXX">(92) XXXX-XXXX</a>`
+- [ ] Incluir WhatsApp clicável: `<a href="https://wa.me/5592XXXXXXXXX">WhatsApp</a>`
+
+---
+
+## ⚠️ PRIORIDADE 10 — ACESSIBILIDADE E UX
+
+- [ ] Site 100% responsivo (testar em mobile, tablet e desktop)
+- [ ] Contraste de cores adequado (mín. 4.5:1 para texto normal)
+- [ ] Botões e links com área de toque mínima de 44x44px em mobile
+- [ ] Navegação por teclado funcional (tab order)
+- [ ] Atributos `aria-label` em botões de ícone (ex: botão WhatsApp)
+- [ ] Formulários com labels associados aos inputs
+- [ ] Página 404 personalizada com links úteis
+
+---
+
+## CHECKLIST PÓS-IMPLEMENTAÇÃO
+
+Após implementar todas as mudanças acima:
+
+- [ ] Testar com JavaScript desabilitado — conteúdo principal deve aparecer
+- [ ] Validar Schema no Google Rich Results Test
+- [ ] Testar Open Graph no Facebook Debugger (https://developers.facebook.com/tools/debug/)
+- [ ] Rodar Lighthouse no Chrome DevTools (meta: score > 90 em todas categorias)
+- [ ] Verificar robots.txt acessível em clinicarefinatto.com.br/robots.txt
+- [ ] Verificar sitemap.xml acessível em clinicarefinatto.com.br/sitemap.xml
+- [ ] Testar em PageSpeed Insights (https://pagespeed.web.dev/)
+- [ ] Cadastrar site no Google Search Console
+- [ ] Submeter sitemap.xml no Google Search Console
+- [ ] Solicitar indexação da URL principal no Search Console
+- [ ] Criar/otimizar Google Meu Negócio (Google Business Profile)
+- [ ] Testar compartilhamento no WhatsApp (verificar preview com imagem)
+
+---
+
+## NOTAS IMPORTANTES PARA O REPLIT
+
+1. **Meta tags devem ser server-side**: No Replit, peça para o agente garantir que as meta tags estão no HTML inicial servido pelo servidor, NÃO injetadas por JavaScript no client.
+
+2. **Redirect do domínio .replit.app**: Peça explicitamente para implementar o redirect 301 da URL .replit.app para o domínio customizado.
+
+3. **Arquivos estáticos**: robots.txt e sitemap.xml devem ser servidos como rotas estáticas, não como componentes React/Vue.
+
+4. **Build estático**: Se possível, considere fazer deploy como site estático (HTML pré-renderizado) em vez de SPA pura — isso resolve a maioria dos problemas de SEO de uma vez.
+
+---
+
+*Documento gerado em 26/02/2026 para Refinatto Odontologia — clinicarefinatto.com.br*

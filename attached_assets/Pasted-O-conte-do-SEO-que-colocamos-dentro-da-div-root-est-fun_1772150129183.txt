@@ -1,0 +1,55 @@
+O conteúdo SEO que colocamos dentro da div#root está funcionando perfeitamente — o HTML estático com os textos, headings e serviços aparece corretamente. Porém o site estilizado (com design, imagens, animações) sumiu. Isso acontece porque o React/framework precisa fazer o "hydrate" sobre esse conteúdo e substituí-lo pela versão completa do app.
+
+NÃO REMOVA o conteúdo SEO da div#root. Ele precisa ficar lá para o Google ler.
+
+O que precisa ser corrigido:
+
+1. Verifique que o React está montando corretamente na div#root. O código de inicialização do React (geralmente no main.tsx, main.jsx, index.tsx ou index.jsx) deve estar usando `createRoot` ou `ReactDOM.render` apontando para a div#root. Quando o React monta, ele automaticamente SUBSTITUI o conteúdo HTML estático pelo app completo com todo o design.
+
+2. Se estiver usando React 18+, o código deve ser:
+
+```javascript
+import { createRoot } from 'react-dom/client';
+import App from './App';
+
+const container = document.getElementById('root');
+const root = createRoot(container);
+root.render(<App />);
+```
+
+3. Se estiver usando React 17 ou anterior:
+
+```javascript
+import ReactDOM from 'react-dom';
+import App from './App';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+```
+
+4. Verifique se não há nenhum erro no console do navegador que esteja impedindo o JavaScript de carregar. Abra o DevTools (F12) → Console e veja se há erros.
+
+5. Verifique se o build está gerando os arquivos JS corretamente e que o index.html está referenciando os scripts do bundle. Deve haver algo como:
+
+```html
+<script type="module" src="/src/main.tsx"></script>
+```
+
+ou após o build:
+
+```html
+<script type="module" src="/assets/index-XXXXX.js"></script>
+```
+
+6. O fluxo correto é:
+   - Usuário acessa o site → navegador recebe o HTML com o conteúdo SEO estático dentro da div#root
+   - O navegador mostra esse conteúdo por frações de segundo (isso é normal e bom para SEO)
+   - O JavaScript carrega e o React SUBSTITUI automaticamente o conteúdo estático pelo app completo com design, imagens, animações
+   - O usuário vê o site bonito normalmente
+
+7. Se depois de verificar tudo acima o site bonito continua não aparecendo, faça um novo build completo e teste no preview do Replit.
+
+IMPORTANTE: O conteúdo SEO dentro da div#root DEVE permanecer no index.html. Ele só aparece por milissegundos antes do React carregar. Para o usuário final, a experiência será: flash breve do texto → site completo carrega. Isso é aceitável e é exatamente como funciona o Next.js e outros frameworks SSR.
+
+Faça as correções necessárias, rebuild, e confirme que:
+- O site bonito com design completo carrega normalmente
+- O conteúdo SEO permanece no HTML source (View Source / Ctrl+U)

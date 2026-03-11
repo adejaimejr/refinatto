@@ -1,0 +1,156 @@
+# PROMPT PARA O REPLIT AGENT — Correções SEO Pendentes
+
+Cole o texto abaixo diretamente no Replit Agent:
+
+---
+
+Preciso que você implemente as seguintes correções de SEO no projeto da Clínica Refinatto Odontologia (clinicarefinatto.com.br). São 6 itens pendentes, organizados por prioridade. Implemente todos antes de reiniciar o servidor.
+
+## 1. CRÍTICO — Resolver renderização server-side (o site ainda retorna HTML vazio)
+
+O site ainda retorna HTML praticamente vazio quando acessado por crawlers do Google. A tag `<noscript>` que foi adicionada NÃO resolve o problema porque o Googlebot moderno executa JavaScript e ignora `<noscript>`. O problema real é que o HTML inicial servido pelo servidor não contém o conteúdo da página.
+
+Implemente UMA destas soluções (em ordem de preferência):
+
+**Opção A (preferida) — SSR/SSG:** Se o projeto usa React, migre para Next.js com SSR ou SSG para que o HTML inicial já contenha todo o conteúdo textual da página. Se usa Vue, use Nuxt.js. Se usa outro framework, implemente pre-rendering no build.
+
+**Opção B — Pre-rendering no build:** Configure o processo de build para gerar arquivos HTML estáticos com o conteúdo já renderizado. Ferramentas como `react-snap`, `prerender-spa-plugin` ou `vite-plugin-prerender` fazem isso automaticamente.
+
+**Opção C (mínima) — Middleware de pre-rendering para crawlers:** Se as opções anteriores não forem viáveis, implemente um middleware no servidor que detecte user-agents de crawlers e sirva HTML pré-renderizado para eles:
+
+```javascript
+// Exemplo de middleware para Express
+const CRAWLER_USER_AGENTS = [
+  'googlebot', 'bingbot', 'yandex', 'baiduspider', 'facebookexternalhit',
+  'twitterbot', 'rogerbot', 'linkedinbot', 'embedly', 'showyoubot',
+  'outbrain', 'pinterest', 'slackbot', 'vkShare', 'W3C_Validator',
+  'whatsapp', 'telegrambot'
+];
+
+app.use((req, res, next) => {
+  const userAgent = (req.headers['user-agent'] || '').toLowerCase();
+  const isCrawler = CRAWLER_USER_AGENTS.some(bot => userAgent.includes(bot));
+  
+  if (isCrawler) {
+    // Servir versão pré-renderizada com conteúdo completo
+    return res.send(getPrerenderedHTML(req.path));
+  }
+  next();
+});
+```
+
+**IMPORTANTE:** Após implementar, teste desabilitando JavaScript no navegador (DevTools → Settings → Disable JavaScript). O conteúdo principal (textos, headings, descrições dos serviços) DEVE aparecer.
+
+## 2. Criar robots.txt
+
+Crie o arquivo robots.txt e sirva como rota estática (NÃO como componente do framework) acessível em https://clinicarefinatto.com.br/robots.txt com este conteúdo:
+
+```
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://clinicarefinatto.com.br/sitemap.xml
+```
+
+Se estiver usando Express:
+```javascript
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.sendFile(path.join(__dirname, 'public', 'robots.txt'));
+});
+```
+
+Se estiver usando Vite/React puro, coloque o arquivo na pasta `public/`.
+
+Verifique após implementar que a URL https://clinicarefinatto.com.br/robots.txt retorna o conteúdo correto com Content-Type text/plain.
+
+## 3. Criar sitemap.xml
+
+Crie o arquivo sitemap.xml e sirva como rota estática acessível em https://clinicarefinatto.com.br/sitemap.xml com este conteúdo (ajuste as URLs conforme as páginas reais do site):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://clinicarefinatto.com.br/</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/servicos</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/sobre</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://clinicarefinatto.com.br/contato</loc>
+    <lastmod>2026-02-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>
+```
+
+Se estiver usando Express:
+```javascript
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'));
+});
+```
+
+Se estiver usando Vite/React puro, coloque o arquivo na pasta `public/`.
+
+Adicione ou atualize as URLs conforme as páginas reais que existem no site. Verifique que https://clinicarefinatto.com.br/sitemap.xml retorna XML válido.
+
+## 4. Redirect 301 do domínio .replit.app
+
+O Replit gera uma URL .replit.app que duplica o site. Isso prejudica o SEO por conteúdo duplicado. Implemente um redirect 301 no servidor para que qualquer acesso pela URL do Replit seja redirecionado para o domínio oficial:
+
+```javascript
+app.use((req, res, next) => {
+  const host = req.hostname || req.headers.host || '';
+  if (host.includes('replit.app') || host.includes('repl.co') || host.includes('replit.dev')) {
+    return res.redirect(301, `https://clinicarefinatto.com.br${req.originalUrl}`);
+  }
+  next();
+});
+```
+
+Coloque este middleware ANTES de todas as outras rotas. Ele deve ser a primeira coisa que o servidor verifica.
+
+## 5. Corrigir Title Tag
+
+O título atual "Refinatto Odontologia - Especialistas em Sorrisos" está incompleto para SEO local. Altere para:
+
+```html
+<title>Clínica Odontológica em Manaus | Refinatto Odontologia - Especialistas em Sorrisos</title>
+```
+
+Isso garante que as palavras-chave "Clínica Odontológica" e "Manaus" apareçam no título, essencial para ranquear em buscas locais.
+
+## 6. Verificar alt text em todas as imagens
+
+Revise TODAS as tags `<img>` do site e garanta que cada uma tenha um atributo `alt` descritivo e relevante. Exemplos:
+
+- Foto da fachada: `alt="Fachada da Refinatto Odontologia em Manaus"`
+- Foto de tratamento: `alt="Paciente realizando clareamento dental na Refinatto Odontologia"`
+- Foto da equipe: `alt="Equipe de dentistas da Refinatto Odontologia Manaus"`
+- Logo: `alt="Logo Refinatto Odontologia"`
+- Foto de equipamento: `alt="Equipamento odontológico moderno da Refinatto Odontologia"`
+- Ícones de serviços: `alt="Ícone de implante dentário"` (ou o serviço correspondente)
+
+NÃO use alt genérico como "imagem", "foto", "img1" ou alt vazio. Cada alt deve descrever o que aparece na imagem e incluir palavras-chave quando natural.
+
+---
+
+Após implementar tudo, reinicie o servidor e me confirme o que foi feito em cada item.

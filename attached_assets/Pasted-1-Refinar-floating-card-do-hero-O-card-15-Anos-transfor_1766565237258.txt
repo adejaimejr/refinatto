@@ -1,0 +1,55 @@
+1. Refinar floating card do hero
+"O card '15+ Anos transformando sorrisos' está bom, mas pode ter:
+- Sombra um pouco mais pronunciada (elevation lg)
+- Border radius maior (1.5rem ou 2rem)
+- Padding interno mais generoso
+- Hover effect: lift de -8px com shadow aumentada"
+2. Adicionar mais gradiente sutil no background
+"Usar um gradiente muito sutil no background do hero:
+- De #F0F7FA (topo) para #FFFFFF (base)
+- Isso cria profundidade sem poluir
+- Referência: linear-gradient(180deg, #F0F7FA 0%, #FFFFFF 100%)"
+3. Melhorar contraste dos check icons
+"Os check icons podem ter:
+- Circle background com #E8F2F7 (primary lightest)
+- Icon em #134860 (primary main)
+- Isso cria mais destaque visual"
+4. Adicionar micro-animação no hover dos CTAs
+"Botões primários ao hover devem:
+- Subir levemente (translateY -2px)
+- Aumentar shadow (0 4px 14px rgba(19, 72, 96, 0.25))
+- Escurecer um tom (#0D3545)
+- Transição suave de 200ms"
+5. Ajustar line-height dos parágrafos
+"Textos corpo (parágrafos) devem ter:
+- line-height: 1.625 (26px em font 16px)
+- Isso melhora legibilidade e reforça o 'arejado'
+- Max-width de 65ch nos blocos de texto corrido"
+6. Refinar a seção About (dobra 2)
+"A imagem da esquerda pode ter:
+- Border radius maior (1.5rem)
+- Box shadow sutil
+- Aspect ratio mais quadrado ou levemente portrait (4:5)
+- Overlay muito sutil para melhorar legibilidade se tiver texto sobre"
+7. Adicionar mais 'white space' entre seções
+"Entre hero e about (dobras), usar:
+- Padding vertical de 6rem (96px) no desktop
+- Padding de 4rem (64px) no mobile
+- Isso reforça o premium e facilita leitura"
+8. Badge de social proof no hero
+"O elemento '+2.000 Pacientes felizes' pode ter:
+- Background white com shadow sutil
+- Icons em amarelo/dourado (#F59E0B) para as estrelas
+- Texto em #404040 (secondary text color)
+- Positioning absoluto ou inline mais destacado"
+9. Typography fine-tuning
+"Títulos principais (H1) devem ter:
+- letter-spacing: -0.02em (mais compacto, mais premium)
+- font-weight: 700 (bold)
+- line-height: 1.2
+- Color: #134860 (não preto puro)"
+10. Adicionar estado de foco acessível
+"Todos os elementos clicáveis devem ter:
+- Focus ring visível: 3px solid #134860 com opacity 0.5
+- Offset de 2px
+- Isso garante acessibilidade sem quebrar estética"
